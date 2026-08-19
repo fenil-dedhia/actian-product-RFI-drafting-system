@@ -29,6 +29,10 @@ There are two parts: a **one-time setup** when you first fork the repo, and a **
 
    Nothing you copy in gets committed — `.gitignore` keeps it local. Then bring the fast-moving parts up to date using the refresh priority in the per-cycle checklist below.
 
+6. **Fill in the PM roster.** Take `pm-roster.md` from the team drive and save it at `knowledge-base/pm-roster.md`. If it isn't there yet, copy the tracked template `knowledge-base/pm-roster.EXAMPLE.md` to that path and complete the table: who owns which product area, the tag to mention them by, and their contact. The agent uses it to route open questions to the right owner when answering general product questions (Mode B), tagging them inline and in a closing open-points table. It is **git-ignored** for the same reason as the disclosure notes — it carries colleagues' names and contact details — so it doesn't travel with a fork and each teammate keeps their own. The ignore rule already ships in `.gitignore`; you don't need to add it, and only the `.EXAMPLE.md` template is tracked. Leave it empty and the agent will stop and ask you for the roster instead of guessing.
+
+7. **Check every module has a doc source.** `knowledge-base/doc-sources.md` should register a documentation repo or site for **each module** you'd declare as part of the platform. This matters more than it looks: a module with no registered corpus can't be answered on from primary sources, and reasoning about it from a sibling module's docs is how a confident wrong answer gets made. The agent warns at pre-flight if a module in scope has no source, but it's cheaper to fix here.
+
    **For an example of what a populated `references/` folder looks like** — an annotated tree of decks, roadmap slides, and positioning screenshots — see the example section at the end of [`knowledge-base/doc-sources.md`](./knowledge-base/doc-sources.md).
 
 ---
@@ -50,9 +54,11 @@ _Before every new RFI — do these by hand._
 
 5. **Clear old deliverables from `outputs/`.** Remove last run's generated answers and filled workbook (the files directly in `outputs/`, not the `blank-current-RFI/` target) so they aren't confused with this cycle's work.
 
-6. **Gather the team-only facts** for the interview step: current **version and GA date per module**, **active customer counts**, any **third-party / partner-supplied capability disclosure** wording, the exact **module list that defines "the platform,"** and any **percentage splits** the questionnaire asks for. No document can answer these — the agent will ask, and having them ready keeps the run moving.
+6. **Refresh the PM roster if the team has changed.** Ownership moves; a tag pointing at someone who left the area sends open questions nowhere.
 
-7. **Plan to be around for _two_ live checkpoints, not one.** The first is the scoping interview above, before drafting. The second comes after drafting: the agent runs a conflict pass over its own answers and asks you to rule on every contradiction the sources can't settle — between its answers and ones already in the questionnaire, between its answers and what last cycle's FINAL told the same analyst, or between two of its own answers. Those rulings are quick (usually "keep the old one," "use the new one," or "keep both, flagged"), but they need you. Whatever you don't get to lands in the reviewer's note as an open list instead — the run never blocks on it.
+7. **Gather the team-only facts** for the interview step: current **version and GA date per module**, **active customer counts**, any **third-party / partner-supplied capability disclosure** wording, the exact **module list that defines "the platform,"** and any **percentage splits** the questionnaire asks for. Add anything **commercial** the questionnaire touches — pricing, packaging, licensing, entitlements, what's sold standalone versus bundled — because the agent is required to escalate every one of those rather than infer it from documentation, and it will ask. No document can answer these; having them ready keeps the run moving.
+
+8. **Plan to be around for _two_ live checkpoints, not one.** The first is the scoping interview above, before drafting. The second comes after drafting: the agent runs a conflict pass over its own answers and asks you to rule on every contradiction the sources can't settle — between its answers and ones already in the questionnaire, between its answers and what last cycle's FINAL told the same analyst, or between two of its own answers. Those rulings are quick (usually "keep the old one," "use the new one," or "keep both, flagged"), but they need you. Whatever you don't get to lands in the reviewer's note as an open list instead — the run never blocks on it.
 
 ---
 
